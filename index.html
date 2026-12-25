@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Subscription Cost Calculator (Dec 2026 prices) — AICostLab</title>
-<meta name="description" content="Add up what you pay for ChatGPT, Claude, Gemini, Perplexity, Cursor and Copilot, then see what the same workload would cost on pay-as-you-go APIs. Free calculator, December 2026 list prices, no sign-up.">
+<meta name="description" content="Add up what you pay for ChatGPT, Claude, Gemini, Perplexity, Cursor and Copilot, then compare with pay-as-you-go API pricing. Free, no sign-up.">
 <link rel="canonical" href="https://dltldnr1994-ops.github.io/aicostlab/">
 <meta name="theme-color" content="#14224d">
 <meta property="og:type" content="website">
@@ -68,7 +68,7 @@
     {
       "@type": "Question",
       "name": "Does the calculator store my inputs?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs in your browser and nothing is sent to a server. Reloading the page clears your entries." }
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs in your browser and nothing is sent to a server. A shared link carries your inputs in its address, not on a server." }
     }
   ]
 }
@@ -222,7 +222,11 @@
       <div class="copy-row">
         <button class="btn primary" id="copy-btn" type="button">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M15 6.5V5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15h1" stroke="currentColor" stroke-width="1.7"/></svg>
-          Copy result as text
+          Copy result
+        </button>
+        <button class="btn" id="share-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 10.8 15.7 6.7M8.2 13.2l7.5 4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          Share link
         </button>
         <span class="copy-note" id="copy-note" role="status"></span>
       </div>
@@ -343,7 +347,7 @@
       </details>
       <details>
         <summary>Does the calculator store my inputs?</summary>
-        <p>No. All arithmetic happens in your browser and nothing is transmitted. Reloading clears your entries. See the <a href="privacy.html">privacy page</a> for how advertising cookies work on this site.</p>
+        <p>No. All arithmetic happens in your browser and nothing is transmitted. Your inputs are never saved on a server — a link you share carries them in its address. See the <a href="privacy.html">privacy page</a> for how advertising cookies work on this site.</p>
       </details>
     </div>
   </div>
