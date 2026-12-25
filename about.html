@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About AICostLab — who runs it and how the numbers are made</title>
+<meta name="description" content="AICostLab builds free calculators and cheat sheets about the real cost and the real limits of AI subscriptions. How the estimates are produced, what they leave out, and how to report a mistake.">
+<link rel="canonical" href="https://dltldnr1994-ops.github.io/aicostlab/about.html">
+<meta name="theme-color" content="#14224d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AICostLab">
+<meta property="og:title" content="About AICostLab">
+<meta property="og:description" content="Who runs AICostLab, how the cost estimates are built, and how to report a wrong price.">
+<meta property="og:url" content="https://dltldnr1994-ops.github.io/aicostlab/about.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="AICostLab home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M7 15.5V9.5M12 15.5V7M17 15.5v-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      AICostLab
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Cost calculator</a>
+      <a href="free-ai-limits.html">Free AI limits</a>
+      <a href="about.html" aria-current="page">About</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <h1>About AICostLab</h1>
+  <p class="lede">AICostLab exists because AI subscriptions are now a monthly bill nobody audits. Two or three plans renew quietly, each one is small enough to ignore on its own, and together they cost more than a phone contract. The tools here put a number on that — and on what the free tiers would have covered instead.</p>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>What this site does</h2>
+    <p>Two tools, both free and both usable without an account:</p>
+    <ul>
+      <li><a href="index.html">The AI subscription cost calculator</a> adds up the plans you pay for, prices the same workload as pay-as-you-go API tokens, and shows where the break-even point sits.</li>
+      <li><a href="free-ai-limits.html">The free AI limits cheat sheet</a> records what each free plan actually accepts — uploads per day, file size, PDF pages, chart recognition, audio and video length — and tells you where to upload a given file.</li>
+    </ul>
+
+    <h2>How the numbers are produced</h2>
+    <p>Subscription prices are not estimated. They are the vendors' own published monthly list prices in US dollars, read from OpenAI, Anthropic, Google, Perplexity, xAI, Cursor and GitHub, with the date of the check printed on each page. Free-plan limits come from the same kind of source: the vendors' help centres.</p>
+    <p>The API comparison is an estimate, and it is deliberately transparent. Each workload is converted into input and output tokens using fixed, published assumptions (1,000 / 700 tokens for a short question, 30,000 / 5,000 for a long session, 8,000 / 700 for an uploaded file), then priced at the per-million-token rate of the quality tier you choose. Every assumption is visible in the calculator, and the breakdown table shows the token count it used. If your real usage is heavier than the sliders suggest, the API figure will be low.</p>
+
+    <h2>What the estimates leave out</h2>
+    <p>An API bill buys tokens. A subscription buys an app: file parsing, image generation, voice, memory, mobile clients, support and the time you did not spend building any of that. When the API looks a few dollars cheaper per month, that is usually not a saving worth acting on. The calculator says so explicitly rather than pushing the cheaper-looking number.</p>
+
+    <h2>Corrections</h2>
+    <p>Prices and limits in this category change constantly — during 2026 alone, Perplexity moved its Pro plan, Cursor stopped selling its $20 Pro tier after a rebrand, and ChatGPT added a lower-priced Go tier. If a figure here is out of date, the fastest route is an issue on the project's public repository: <a href="https://github.com/dltldnr1994-ops/aicostlab/issues" rel="noopener" target="_blank">github.com/dltldnr1994-ops/aicostlab/issues</a>. Include the vendor's own page and the date you read it, and the page will be corrected with the change noted.</p>
+
+    <h2>Independence</h2>
+    <p>AICostLab is not affiliated with any vendor named on the site, and no vendor pays for placement or a recommendation. The site may carry advertising or affiliate links in future; where that happens it will be labelled, and it will not change which plan the calculator suggests.</p>
+
+    <h2>Who runs it</h2>
+    <p>AICostLab is an independent project maintained by a small team that got tired of paying for four assistants and using one. It is published as a static site, which is also why nothing you type into the calculators leaves your browser.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--ink)">AICostLab</strong><br>
+        Free calculators and cheat sheets for people who pay for AI.
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Cost calculator</a>
+        <a href="free-ai-limits.html">Free AI limits</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+    <p class="disclaimer">AICostLab is independent and is not affiliated with OpenAI, Anthropic, Google, Perplexity, xAI, Cursor or GitHub. Prices and limits are estimates taken from public vendor pages on the date shown and can change at any time. Nothing here is financial advice. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dltldnr1994-ops.github.io/aicostlab/sitemap.xml

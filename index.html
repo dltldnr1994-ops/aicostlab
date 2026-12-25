@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Subscription Cost Calculator (Dec 2026 prices) — AICostLab</title>
+<meta name="description" content="Add up what you pay for ChatGPT, Claude, Gemini, Perplexity, Cursor and Copilot, then see what the same workload would cost on pay-as-you-go APIs. Free calculator, December 2026 list prices, no sign-up.">
+<link rel="canonical" href="https://dltldnr1994-ops.github.io/aicostlab/">
+<meta name="theme-color" content="#14224d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AICostLab">
+<meta property="og:title" content="AI Subscription Cost Calculator — AICostLab">
+<meta property="og:description" content="What your AI subscriptions cost per year, what the same usage would cost on an API, and where the break-even point sits. December 2026 prices.">
+<meta property="og:url" content="https://dltldnr1994-ops.github.io/aicostlab/">
+<meta property="og:image" content="https://dltldnr1994-ops.github.io/aicostlab/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AICostLab: what your AI subscriptions actually cost">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Subscription Cost Calculator — AICostLab">
+<meta name="twitter:description" content="Compare your AI subscription spend with pay-as-you-go API pricing. December 2026 list prices.">
+<meta name="twitter:image" content="https://dltldnr1994-ops.github.io/aicostlab/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Subscription Cost Calculator",
+  "url": "https://dltldnr1994-ops.github.io/aicostlab/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Estimates annual AI subscription spending and compares it with the pay-as-you-go API cost of the same workload, using vendor list prices checked on 15 December 2026."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it cheaper to cancel my AI subscription and use the API instead?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on how much you use. API billing is per token, so light use is often far cheaper than a $20 monthly plan, while heavy daily use usually costs more on the API than a flat subscription. The calculator shows the break-even point for your own numbers." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the API look cheap for small usage and expensive for large usage?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A subscription is a flat fee with usage caps; an API is a meter. Every question, long document and coding session adds tokens, and long sessions add tens of thousands of input tokens each. Below the break-even volume the meter is cheaper, above it the flat fee wins." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the API estimates include the cost of building an app?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The calculator prices tokens only. Running your own chat interface means extra work and possibly hosting, plus you lose the vendor's app features such as file handling, image generation and voice. The comparison is a cost floor, not a full replacement." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are these the real prices?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Prices are the vendors' published monthly list prices in US dollars, read from OpenAI, Anthropic, Google, Perplexity, xAI and GitHub on 15 December 2026, before tax. Vendors change plans often, so check the linked official page before you cancel anything." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get by with one paid subscription?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For many people, yes: one paid assistant plus the free tiers of the others covers file limits, long PDFs and web search. Our free AI limits cheat sheet lists what each free plan allows." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator store my inputs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs in your browser and nothing is sent to a server. Reloading the page clears your entries." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="AICostLab home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M7 15.5V9.5M12 15.5V7M17 15.5v-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      AICostLab
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Cost calculator</a>
+      <a href="free-ai-limits.html">Free AI limits</a>
+      <a href="about.html">About</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <span class="eyebrow">December 2026 prices · checked 15 Dec</span>
+  <h1>Is your AI subscription actually worth it?</h1>
+  <p class="lede">Tick the AI plans you pay for, describe how you use them, and see two numbers: what you will spend over the next twelve months, and what the same workload would cost as pay-as-you-go API tokens. Then look at the break-even point between them.</p>
+  <div class="hero-facts">
+    <span>Runs entirely in your browser</span>
+    <span>No sign-up, no data sent</span>
+    <span>List prices from the vendors' own pages</span>
+  </div>
+</section>
+
+<section class="wrap" id="calculator" aria-labelledby="calc-h">
+  <div class="calc-grid">
+
+    <!-- INPUTS -->
+    <div class="card">
+      <div class="step"><span class="num">1</span><h2 id="calc-h">What you pay for each month</h2></div>
+      <p class="hint">Monthly list prices in USD, before tax. Tick everything you actually pay for.</p>
+
+      <div class="subs" id="sub-list">
+        <label class="sub"><input type="checkbox" name="sub" value="ChatGPT Plus" data-price="20" data-group="chat"><span><span class="name">ChatGPT Plus</span><span class="meta">Advanced models, more uploads</span></span><span class="price">$20</span></label>
+        <label class="sub"><input type="checkbox" name="sub" value="ChatGPT Go" data-price="8" data-group="chat"><span><span class="name">ChatGPT Go</span><span class="meta">Lighter caps, may include ads</span></span><span class="price">$8</span></label>
+        <label class="sub"><input type="checkbox" name="sub" value="ChatGPT Pro" data-price="100" data-group="chat"><span><span class="name">ChatGPT Pro</span><span class="meta">From $100 · three usage tiers</span></span><span class="price">$100</span></label>
+        <label class="sub"><input type="checkbox" name="sub" value="Claude Pro" data-price="20" data-group="chat"><span><span class="name">Claude Pro</span><span class="meta">$17/mo if billed yearly</span></span><span class="price">$20</span></label>
+        <label class="sub"><input type="checkbox" name="sub" value="Claude Max" data-price="100" data-group="chat"><span><span class="name">Claude Max</span><span class="meta">5× Pro usage limits</span></span><span class="price">$100</span></label>
+        <label class="sub"><input type="checkbox" name="sub" value="Google AI Pro" data-price="19.99" data-group="chat"><span><span class="name">Google AI Pro</span><span class="meta">Gemini plus 5 TB storage</span></span><span class="price">$19.99</span></label>
+        <label class="sub"><input type="checkbox" name="sub" value="Google AI Plus" data-price="4.99" data-group="chat"><span><span class="name">Google AI Plus</span><span class="meta">Lighter Gemini caps, 400 GB</span></span><span class="price">$4.99</span></label>
+        <label class="sub"><input type="checkbox" name="sub" value="Perplexity Pro" data-price="20" data-group="search"><span><span class="name">Perplexity Pro</span><span class="meta">$200/yr if billed yearly</span></span><span class="price">$20</span></label>
+        <label class="sub"><input type="checkbox" name="sub" value="Cursor / Grok Build Premium" data-price="30" data-group="code"><span><span class="name">Cursor (Grok Build) Premium</span><span class="meta">$20 legacy Pro no longer sold</span></span><span class="price">$30</span></label>
+        <label class="sub"><input type="checkbox" name="sub" value="GitHub Copilot Pro" data-price="10" data-group="code"><span><span class="name">GitHub Copilot Pro</span><span class="meta">$15 monthly AI credits</span></span><span class="price">$10</span></label>
+        <label class="sub"><input type="checkbox" name="sub" value="Grok (X) Premium" data-price="30" data-group="chat"><span><span class="name">Grok / X Premium</span><span class="meta">Grok plus X benefits</span></span><span class="price">$30</span></label>
+      </div>
+
+      <div class="custom-row">
+        <label for="custom">Other AI tools you pay for</label>
+        <input type="number" id="custom" min="0" max="5000" step="1" value="0" inputmode="decimal" aria-describedby="custom-hint">
+        <span class="hint" id="custom-hint">USD per month, e.g. a niche writing or image tool.</span>
+      </div>
+
+      <hr>
+
+      <div class="step"><span class="num">2</span><h2>How you actually use AI</h2></div>
+      <p class="hint">Rough averages are fine. These three numbers drive the token estimate.</p>
+
+      <div class="slider-row">
+        <div class="slider-head"><label for="q">Short questions a day</label><span class="val" id="q-val">25</span></div>
+        <input type="range" id="q" min="0" max="300" step="5" value="25">
+        <p class="hint">Ask-and-answer turns across every AI tool you use.</p>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head"><label for="h">Long document or coding sessions a week</label><span class="val" id="h-val">5</span></div>
+        <input type="range" id="h" min="0" max="40" step="1" value="5">
+        <p class="hint">Sessions where you paste a report, a long PDF or several code files.</p>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head"><label for="f">Files uploaded a day</label><span class="val" id="f-val">3</span></div>
+        <input type="range" id="f" min="0" max="50" step="1" value="3">
+        <p class="hint">PDFs, spreadsheets, slides, images, audio.</p>
+      </div>
+
+      <div class="field-row">
+        <label for="tier">Quality level for the API comparison</label>
+        <select id="tier">
+          <option value="budget">Budget — small, fast models</option>
+          <option value="balanced" selected>Balanced — mid-tier models</option>
+          <option value="frontier">Frontier — top-tier models</option>
+        </select>
+        <p class="hint">Budget ≈ Claude Haiku 5.5 / GPT-6 Luna · Balanced ≈ Claude Sonnet 5.5 / GPT-6.2 Sol · Frontier ≈ Claude Fable 5.2 / GPT-6.3 Astra. Rates below.</p>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="card results" id="results" aria-live="polite">
+      <div class="step"><span class="num">3</span><h2>Your numbers</h2></div>
+
+      <div class="verdict warn" id="verdict">Tick a plan to see your yearly spend.</div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="k">Subscriptions</div>
+          <div class="v" id="sub-month">$0</div>
+          <div class="s" id="sub-year">$0 per year</div>
+        </div>
+        <div class="kpi">
+          <div class="k">Same usage on an API</div>
+          <div class="v" id="api-month">$0</div>
+          <div class="s" id="api-year">$0 per year</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="k" id="diff-label">Difference per year</div>
+          <div class="v" id="diff-year">$0</div>
+          <div class="s" id="diff-hint">Positive means the API route saves money at your volume.</div>
+        </div>
+      </div>
+
+      <div class="barrow" aria-hidden="true">
+        <div class="labels"><span>Subscriptions</span><span>API estimate</span></div>
+        <div class="bar"><i class="b-sub" id="bar-sub" style="width:50%"></i><i class="b-api" id="bar-api" style="width:50%"></i></div>
+      </div>
+
+      <p class="breakdown" id="breakeven-line">Break-even appears here once you select a plan and some usage.</p>
+
+      <details class="breakdown">
+        <summary>How the API estimate is built</summary>
+        <table>
+          <thead><tr><th>Workload</th><th>Tokens / month</th><th>API cost</th></tr></thead>
+          <tbody>
+            <tr><td>Short questions</td><td id="bd-q-tok">0</td><td id="bd-q-cost">$0</td></tr>
+            <tr><td>Long sessions</td><td id="bd-h-tok">0</td><td id="bd-h-cost">$0</td></tr>
+            <tr><td>File uploads</td><td id="bd-f-tok">0</td><td id="bd-f-cost">$0</td></tr>
+            <tr><td><strong>Total</strong></td><td id="bd-t-tok">0</td><td id="bd-t-cost">$0</td></tr>
+          </tbody>
+        </table>
+        <p class="note-box" style="margin-top:8px">Assumptions per unit: 1,000 input + 700 output tokens per short question; 30,000 input + 5,000 output per long session; 8,000 input + 700 output per uploaded file. Rates depend on the quality level you picked.</p>
+      </details>
+
+      <h3 style="margin-top:16px">What stands out</h3>
+      <ul class="breakdown" id="recs" style="padding-left:1.1rem">
+        <li>Select the plans you pay for and we will point out overlaps and cheaper routes.</li>
+      </ul>
+
+      <div class="copy-row">
+        <button class="btn primary" id="copy-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M15 6.5V5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15h1" stroke="currentColor" stroke-width="1.7"/></svg>
+          Copy result as text
+        </button>
+        <span class="copy-note" id="copy-note" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="prices">
+  <div class="wrap">
+    <h2>What AI plans cost in December 2026</h2>
+    <p class="section-lede">Individual plans, monthly list price in US dollars before tax, read from each vendor's pricing page on 15 December 2026. Annual billing is often cheaper — where the vendor publishes it, the note says so.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th>Vendor</th><th>Plan</th><th class="num">Monthly</th><th>What it changes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="4">OpenAI</td><td class="plan">ChatGPT Free</td><td class="num">$0</td><td class="note">Unlimited text chats, limited messages with uploads, limited images and voice.</td></tr>
+          <tr><td class="plan">ChatGPT Go</td><td class="num">$8</td><td class="note">More uploads, images, voice and memory. May include ads.</td></tr>
+          <tr><td class="plan">ChatGPT Plus</td><td class="num">$20</td><td class="note">Advanced reasoning models, Dots, expanded uploads and Codex.</td></tr>
+          <tr><td class="plan">ChatGPT Pro</td><td class="num">from $100</td><td class="note">Three usage tiers, longest sessions, up to $500/month in API credits.</td></tr>
+          <tr><td rowspan="4">Anthropic</td><td class="plan">Claude Free</td><td class="num">$0</td><td class="note">Limited usage every 5 hours and every week; file limits same as paid.</td></tr>
+          <tr><td class="plan">Claude Pro</td><td class="num">$20</td><td class="note">$17/mo on annual billing. Projects, Claude Code, more usage.</td></tr>
+          <tr><td class="plan">Claude Max</td><td class="num">$100</td><td class="note">5× Pro usage, $100/month of API credits.</td></tr>
+          <tr><td class="plan">Claude Ultra</td><td class="num">$200</td><td class="note">No 5-hour limit on verified accounts, 10× Pro weekly usage.</td></tr>
+          <tr><td rowspan="4">Google</td><td class="plan">Gemini Free</td><td class="num">$0</td><td class="note">15 GB storage, standard Gemini limits, 32K-token context in the app.</td></tr>
+          <tr><td class="plan">Google AI Plus</td><td class="num">$4.99</td><td class="note">Double limits, 400 GB storage, Gemini in Gmail.</td></tr>
+          <tr><td class="plan">Google AI Pro</td><td class="num">$19.99</td><td class="note">Four times standard limits, 1M-token context, 5 TB, YouTube Premium Lite.</td></tr>
+          <tr><td class="plan">Google AI Ultra</td><td class="num">$99.99 / $199.99</td><td class="note">5×(20TB) or 20×(30TB) Pro limits, top Gemini models.</td></tr>
+          <tr><td rowspan="2">Perplexity</td><td class="plan">Perplexity Free</td><td class="num">$0</td><td class="note">Unlimited basic searches, very few Pro searches.</td></tr>
+          <tr><td class="plan">Perplexity Pro</td><td class="num">$20</td><td class="note">$200/year if billed yearly. Max tier is $200/mo.</td></tr>
+          <tr><td rowspan="2">Cursor (Grok Build)</td><td class="plan">Plus</td><td class="num">$8</td><td class="note">Grok models only, no third-party models.</td></tr>
+          <tr><td class="plan">Premium</td><td class="num">$30</td><td class="note">Replaced the $20 Cursor Pro in October 2026; legacy Pro keeps working.</td></tr>
+          <tr><td rowspan="2">GitHub</td><td class="plan">Copilot Free</td><td class="num">$0</td><td class="note">2,000 completions a month, limited chat and agent use.</td></tr>
+          <tr><td class="plan">Copilot Pro</td><td class="num">$10</td><td class="note">Unlimited completions, $15 monthly credits, third-party agents.</td></tr>
+          <tr><td rowspan="2">xAI</td><td class="plan">Grok (X) Plus</td><td class="num">$8</td><td class="note">Shared AI pool plus X Premium perks.</td></tr>
+          <tr><td class="plan">Grok (X) Premium</td><td class="num">$30</td><td class="note">4× Plus usage, latest models, code hosting, cloud agents.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-box" style="margin-top:10px">Plans change constantly: Perplexity moved Pro from $20 to a $17 annual-equivalent in October 2026, Cursor stopped selling its $20 Pro in October 2026 after the Grok Build rebrand, and ChatGPT added the $8 Go tier. Always cancel against the vendor's own page.</p>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="wrap">
+    <h2>How the comparison is calculated</h2>
+    <p class="section-lede">The subscription side is exact: you tick plans, we add the list prices. The API side is an estimate built from token counts and published per-million-token rates, so treat it as an order of magnitude, not an invoice.</p>
+
+    <div class="sr-grid">
+      <div class="card">
+        <h3>1. Token assumptions</h3>
+        <p>Each short question is priced as 1,000 input and 700 output tokens — a question plus a few turns of context. Each long session is priced as 30,000 input and 5,000 output, roughly a 40–60 page document or a handful of code files read and edited. Each upload is priced as 8,000 input and 700 output, about 20 pages read once.</p>
+      </div>
+      <div class="card">
+        <h3>2. API rates used</h3>
+        <p>Budget: $0.10 input / $0.50 output per million tokens (Claude Haiku 5.5, GPT-6 Luna). Balanced: $2.00 / $10.00 (Claude Sonnet 5.5, GPT-6.2 Sol). Frontier: $8.00 / $40.00 (Claude Fable 5.2, GPT-6.3 Astra). Gemini's current top models sit between Balanced and Frontier at $3–$4 input and $15–$20 output.</p>
+      </div>
+      <div class="card">
+        <h3>3. What it leaves out</h3>
+        <p>Hosting, the interface, your time, and vendor features such as file handling, image generation, voice and memory. A subscription bundles those; an API bill does not. That gap is why a small API saving is usually not worth switching for.</p>
+      </div>
+      <div class="card">
+        <h3>4. Break-even</h3>
+        <p>We solve for the number of long sessions a month at which the API estimate equals your subscription spend, holding your questions and uploads fixed. Below that line the meter is cheaper; above it, the flat fee is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="guide">
+  <div class="wrap prose">
+    <h2>How to use this without wasting an afternoon</h2>
+    <p>Most people overpay in the same three ways: two general assistants that do the same job, a $100 tier bought for a busy week that never came back, and file limits that a free tier would have covered. Work through it in this order.</p>
+
+    <h3>Step 1 — Count what actually renews</h3>
+    <p>Open your card statement or the app store subscription list, not your memory. Include annual plans divided by twelve, the add-on seats you bought for one project, and anything a free trial turned into a charge. That total is the number that matters, and it is usually one or two plans higher than people expect.</p>
+
+    <h3>Step 2 — Ask which tool you opened last week</h3>
+    <p>Two paid general assistants are rarely both earning their fee. If you pay for ChatGPT Plus and Claude Pro, look at the last twenty conversations: almost everyone has a default, and the other plan is insurance. Insurance is worth paying for when a failure costs you money — a deadline, a client deliverable — and not otherwise.</p>
+
+    <h3>Step 3 — Check whether the free tier covers your file habit</h3>
+    <p>Free plans are stricter about uploads than about chatting. ChatGPT Free allows three uploads a day and no audio. Claude Free keeps the same upload limits as paid plans — 500 MB per file, 20 files a chat, PDFs up to 1,000 pages — and simply gives you less usage. Gemini Free takes up to 10 files per prompt with a 100 MB cap, five minutes of video and ten minutes of audio. For a couple of PDFs a week, that is enough.</p>
+
+    <h3>Step 4 — Compare with the API only if you are technical</h3>
+    <p>Pay-as-you-go pricing looks dramatically cheaper at low volume and dramatically more expensive at high volume. If you write code, an API key plus a coding agent can replace a chat subscription for repetitive work. If you do not, the subscription is buying you an interface, file handling and mobile access that an API does not include — the calculator's API number is a floor, not a replacement.</p>
+
+    <h3>Step 5 — Downgrade before you cancel</h3>
+    <p>Switching from a $100 tier to the $20 tier of the same vendor is reversible and keeps your history, projects and settings. Cancelling outright loses them. Downgrade for a month, watch whether you hit limits, and cancel only if you do not.</p>
+
+    <div class="callout"><strong>Rule of thumb:</strong> keep one paid general assistant, one coding tool if you code, and let free tiers cover search, file conversion and the occasional long PDF. That combination usually lands between $10 and $40 a month instead of $80 to $150.</div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is it cheaper to cancel my AI subscription and use the API instead?</summary>
+        <p>It depends on volume. Because API billing is per token, light use is often far cheaper than a flat $20 plan, while heavy daily use usually costs more on the API than a subscription. Use the calculator's break-even line: below it the meter wins, above it the flat fee does. Remember the API does not include an app, file handling or support.</p>
+      </details>
+      <details>
+        <summary>Why does the API look cheap for small usage and expensive for large usage?</summary>
+        <p>A subscription is a flat fee with a usage cap; the API is a meter. Every long document or coding session adds tens of thousands of input tokens, and output tokens usually cost five times more than input tokens. That is why the same plan can be a bargain for one person and a waste for another.</p>
+      </details>
+      <details>
+        <summary>Do the API estimates include the cost of building an app?</summary>
+        <p>No. We price tokens only. Building your own interface means extra work and probably hosting, and you lose the vendor's features — image generation, voice, file parsing, mobile apps. Treat the API figure as the cheapest possible version of the same workload, not as a drop-in replacement.</p>
+      </details>
+      <details>
+        <summary>Are these the real prices?</summary>
+        <p>They are the vendors' published monthly list prices in USD, before tax, read from OpenAI, Anthropic, Google, Perplexity, xAI, Cursor and GitHub on 15 December 2026. Annual billing is often about 15% cheaper (Claude Pro at $17/month, Perplexity Pro at $200/year). Prices change without notice, so confirm on the official page linked in our sources before you cancel anything.</p>
+      </details>
+      <details>
+        <summary>Can I get by with one paid subscription?</summary>
+        <p>Usually yes. One paid assistant for the work you do most, plus the free tiers of the others, covers most people's file limits, long PDFs and web search. Our <a href="free-ai-limits.html">free AI limits cheat sheet</a> lists the exact ceilings for ChatGPT, Claude, Gemini and Gemini Notebook.</p>
+      </details>
+      <details>
+        <summary>Does the calculator store my inputs?</summary>
+        <p>No. All arithmetic happens in your browser and nothing is transmitted. Reloading clears your entries. See the <a href="privacy.html">privacy page</a> for how advertising cookies work on this site.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sources">
+  <div class="wrap prose">
+    <h2>Sources</h2>
+    <ul class="src-list">
+      <li>OpenAI — ChatGPT plans and pricing: <a href="https://chatgpt.com/pricing/" rel="nofollow noopener" target="_blank">chatgpt.com/pricing</a></li>
+      <li>OpenAI — API pricing: <a href="https://developers.openai.com/api/docs/pricing" rel="nofollow noopener" target="_blank">developers.openai.com/api/docs/pricing</a></li>
+      <li>OpenAI — file, audio and video upload limits: <a href="https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt" rel="nofollow noopener" target="_blank">help.openai.com</a></li>
+      <li>Anthropic — Claude plans: <a href="https://www.anthropic.com/pricing" rel="nofollow noopener" target="_blank">anthropic.com/pricing</a></li>
+      <li>Anthropic — API model pricing: <a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="nofollow noopener" target="_blank">platform.claude.com</a></li>
+      <li>Anthropic — upload limits: <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" rel="nofollow noopener" target="_blank">support.claude.com</a></li>
+      <li>Google — Google AI plans: <a href="https://gemini.google/subscriptions/" rel="nofollow noopener" target="_blank">gemini.google/subscriptions</a></li>
+      <li>Google — Gemini API pricing: <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener" target="_blank">ai.google.dev</a></li>
+      <li>Google — attaching files in Gemini: <a href="https://support.google.com/gemini/answer/14903178" rel="nofollow noopener" target="_blank">support.google.com/gemini</a></li>
+      <li>Perplexity — plans: <a href="https://www.perplexity.ai/hub/pricing" rel="nofollow noopener" target="_blank">perplexity.ai/hub/pricing</a></li>
+      <li>GitHub — Copilot plans: <a href="https://github.com/features/copilot/plans" rel="nofollow noopener" target="_blank">github.com/features/copilot/plans</a></li>
+      <li>Cursor / Grok Build — plans: <a href="https://cursor.com/help/account-and-billing/pricing" rel="nofollow noopener" target="_blank">cursor.com billing docs</a></li>
+      <li>xAI — Grok plans: <a href="https://grok.com/pricing" rel="nofollow noopener" target="_blank">grok.com/pricing</a></li>
+    </ul>
+    <p class="updated">Last checked: 15 December 2026.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--ink)">AICostLab</strong><br>
+        Free calculators and cheat sheets for people who pay for AI.
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Cost calculator</a>
+        <a href="free-ai-limits.html">Free AI limits</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+    <p class="disclaimer">AICostLab is independent and is not affiliated with OpenAI, Anthropic, Google, Perplexity, xAI, Cursor or GitHub. Prices and limits are estimates taken from public vendor pages on the date shown and can change at any time. Nothing here is financial advice. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/calculator.js" defer></script>
+</body>
+</html>
