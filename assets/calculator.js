@@ -38,11 +38,12 @@
     bdHTok: $('bd-h-tok'), bdHCost: $('bd-h-cost'),
     bdFTok: $('bd-f-tok'), bdFCost: $('bd-f-cost'),
     bdTTok: $('bd-t-tok'), bdTCost: $('bd-t-cost'),
-    recs: $('recs'), copyBtn: $('copy-btn'), copyNote: $('copy-note')
+    recs: $('recs'), copyBtn: $('copy-btn'), shareBtn: $('share-btn'), copyNote: $('copy-note')
   };
   if (!els.q || !els.recs) return;
 
   var state = {};
+  var DEFAULTS = { q: 25, h: 5, f: 3, tier: 'balanced' };
 
   function picked() {
     return Array.prototype.slice.call(document.querySelectorAll('input[name="sub"]:checked')).map(function (el) {
@@ -153,6 +154,8 @@
 
     // Recommendations
     els.recs.innerHTML = recs(s);
+
+    syncUrl();
   }
 
   function breakEvenText(s) {
@@ -204,7 +207,7 @@
 
     if (s.q <= 30 && s.h <= 4 && s.f <= 3) {
       out.push('Your workload fits inside free tiers: ChatGPT Free allows 3 uploads a day, Claude Free takes 500 MB files and 1,000-page PDFs, and Gemini Free accepts 10 files per prompt. ' +
-        '<a href="/free-ai-limits.html">Check the limits sheet</a> before renewing anything.');
+        '<a href="free-ai-limits.html">Check the limits sheet</a> before renewing anything.');
     }
 
     var claudePro = subs.filter(function (x) { return x.name === 'Claude Pro'; })[0];
@@ -229,9 +232,76 @@
     return out.map(function (t) { return '<li>' + t + '</li>'; }).join('');
   }
 
+  // --- Shareable URL state -------------------------------------------------
+  // Inputs are mirrored into the address bar (?sub=&q=&h=&f=&tier=) with
+  // replaceState, so a copied link restores the same calculation without
+  // touching the fixed canonical tag that search engines index.
+  function buildShareUrl() {
+    var parts = [];
+    var subs = picked().map(function (x) { return x.name; });
+    var q = +els.q.value, h = +els.h.value, f = +els.f.value;
+    var tier = els.tier.value;
+    var custom = Math.max(0, parseFloat(els.custom.value) || 0);
+    var changed = subs.length || q !== DEFAULTS.q || h !== DEFAULTS.h || f !== DEFAULTS.f || tier !== DEFAULTS.tier || custom > 0;
+    if (changed) {
+      if (subs.length) parts.push('sub=' + subs.map(encodeURIComponent).join(','));
+      parts.push('q=' + q, 'h=' + h, 'f=' + f, 'tier=' + encodeURIComponent(tier));
+      if (custom > 0) parts.push('custom=' + custom);
+    }
+    var base = location.href.split(/[?#]/)[0];
+    return base + (parts.length ? '?' + parts.join('&') : '');
+  }
+
+  function syncUrl() {
+    try {
+      var url = buildShareUrl() + location.hash;
+      if (location.href !== url) history.replaceState(null, '', url);
+    } catch (e) {}
+  }
+
+  function restoreFromUrl() {
+    var params;
+    try { params = new URLSearchParams(location.search); } catch (e) { return; }
+    if (!params.toString()) return;
+
+    var subParam = params.get('sub');
+    if (subParam) {
+      var wanted = subParam.split(',');
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="sub"]'), function (el) {
+        if (wanted.indexOf(el.value) !== -1) el.checked = true;
+      });
+    }
+
+    function setField(el, key) {
+      if (!el) return;
+      var raw = params.get(key);
+      if (raw === null || raw === '') return;
+      var v = parseFloat(raw);
+      if (!isFinite(v)) return;
+      var min = parseFloat(el.min), max = parseFloat(el.max);
+      var lo = isFinite(min) ? min : 0;
+      if (isFinite(max)) v = Math.min(max, v);
+      v = Math.max(lo, v);
+      if (el.type === 'range' && el.step && el.step !== 'any') {
+        var step = parseFloat(el.step);
+        if (step > 0) v = lo + Math.round((v - lo) / step) * step;
+      }
+      el.value = String(v);
+    }
+    setField(els.q, 'q');
+    setField(els.h, 'h');
+    setField(els.f, 'f');
+    setField(els.custom, 'custom');
+
+    var tier = params.get('tier');
+    if (tier && RATES[tier]) els.tier.value = tier;
+  }
+
+  // --- Copy and share ------------------------------------------------------
   function shareText() {
     var s = state;
-    if (!s.subMonthly) return 'AICostLab — AI subscription cost check\nNo plans selected yet.';
+    var url = buildShareUrl();
+    if (!s.subMonthly) return 'AICostLab — AI subscription cost check\nNo plans selected yet.\n' + url;
     var lines = [
       'AICostLab — AI subscription cost check (' + new Date().toISOString().slice(0, 10) + ')',
       'Plans: ' + s.subs.map(function (x) { return x.name + ' ' + money(x.price, 2); }).join(', '),
@@ -240,21 +310,54 @@
       'Usage: ' + s.q + ' questions/day, ' + s.h + ' long sessions/week, ' + s.f + ' files/day',
       'Difference: ' + (s.subAnnual >= s.apiAnnual ? money(s.subAnnual - s.apiAnnual, 0) + '/yr cheaper on the API'
         : money(s.apiAnnual - s.subAnnual, 0) + '/yr cheaper with subscriptions'),
-      'https://dltldnr1994-ops.github.io/aicostlab/'
+      url
     ];
     return lines.join('\n');
   }
 
-  function copy() {
-    var text = shareText();
-    var done = function (ok) {
-      els.copyNote.textContent = ok ? 'Copied to clipboard.' : 'Copy failed — select the text manually.';
-      setTimeout(function () { els.copyNote.textContent = ''; }, 3500);
-    };
+  var noteTimer = null;
+  function note(msg) {
+    if (!els.copyNote) return;
+    els.copyNote.textContent = msg;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function () { els.copyNote.textContent = ''; }, 3500);
+  }
+
+  function writeClipboard(text, done) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(text, done); });
     } else {
       fallback(text, done);
+    }
+  }
+
+  function copy() {
+    writeClipboard(shareText(), function (ok) {
+      note(ok ? 'Copied to clipboard.' : 'Copy failed — select the text manually.');
+    });
+  }
+
+  function shareLink() {
+    var url = buildShareUrl();
+    var payload = {
+      title: 'AICostLab — AI subscription cost check',
+      text: state.subMonthly
+        ? 'My AI subscriptions: ' + money(state.subMonthly, 2) + '/mo vs ' + money(state.apiMonthly, 2) + '/mo on the API (' + state.rate.name + ').'
+        : 'Check what your AI subscriptions really cost.',
+      url: url
+    };
+    var copied = function (ok) {
+      note(ok ? 'Link copied to clipboard.' : 'Sharing is not available — copy the address bar URL.');
+    };
+    if (navigator.share) {
+      navigator.share(payload).then(function () {
+        note('Shared.');
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        writeClipboard(url, copied);
+      });
+    } else {
+      writeClipboard(url, copied);
     }
   }
 
@@ -278,10 +381,12 @@
       if (e.target.closest && e.target.closest('#calculator')) render();
     });
   });
-  els.copyBtn.addEventListener('click', copy);
+  if (els.copyBtn) els.copyBtn.addEventListener('click', copy);
+  if (els.shareBtn) els.shareBtn.addEventListener('click', shareLink);
 
+  restoreFromUrl();
   render();
 
   // Expose a tiny hook so the live check can read the computed numbers.
-  window.aicostlab = { compute: compute, render: render };
+  window.aicostlab = { compute: compute, render: render, shareUrl: buildShareUrl };
 })();

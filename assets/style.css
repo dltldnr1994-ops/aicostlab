@@ -192,7 +192,10 @@ input[type="range"] { width: 100%; margin: 8px 0 0; accent-color: var(--accent);
 html[data-theme="dark"] .btn.primary { background: var(--brand-2); border-color: var(--brand-2); color: #071022; }
 .btn.primary:hover { filter: brightness(1.08); }
 .btn svg { width: 16px; height: 16px; }
-.copy-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.copy-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; margin-top: 6px; }
+.copy-row .btn { width: 100%; padding: 10px 8px; }
+.copy-row .copy-note { grid-column: 1 / -1; }
+@media (max-width: 420px) { .copy-row { grid-template-columns: 1fr; } }
 .copy-note { font-size: .78rem; color: var(--good); min-height: 1.2em; }
 
 /* Sections */
